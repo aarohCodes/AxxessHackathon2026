@@ -1,50 +1,61 @@
-# MaternalGuard 🩺
+# MaternalGuard
 
-**AI-Powered Postpartum Risk Prediction for Clinicians**
+A clinical decision-support prototype for the weeks after birth. A clinician enters patient details and gets a risk score for five postpartum complications, with the factors that drove each score.
 
-> 80% of maternal deaths are preventable. Zero ML models have been clinically deployed for postpartum prediction. We're changing that.
+**Award winner, Axxess Hackathon 2026.**
 
-MaternalGuard is an AI-powered clinical decision support tool that predicts risk for 5 major postpartum complications using machine learning with SHAP-based explainability.
+> **Research prototype. Not for clinical use.** The models are trained only on synthetic patients. The scores show how the workflow would work; they are not accurate predictions and must not guide care.
 
----
+## What it does
 
-## 🎯 What It Does
+It scores five conditions: postpartum hemorrhage, postpartum preeclampsia, postpartum sepsis, peripartum cardiomyopathy and postpartum depression.
 
-A clinician inputs patient data and instantly receives ML-powered risk predictions for:
+For each one it shows:
 
-| Condition | Description |
-|---|---|
-| **Postpartum Hemorrhage (PPH)** | Excessive bleeding after delivery |
-| **Postpartum Preeclampsia** | Hypertensive disorder after delivery |
-| **Postpartum Sepsis** | Severe maternal infection |
-| **Peripartum Cardiomyopathy** | Heart failure during/after pregnancy |
-| **Postpartum Depression (PPD)** | Mood disorder affecting new mothers |
+- **A risk score** from 0 to 100%, with a level: low, moderate, high or critical.
+- **The top contributing factors**, from SHAP values, with a short clinical explanation.
+- **Suggested next steps** that change with the risk level.
 
-Each prediction includes:
-- **Risk Score** (0-100%) with categorical risk level (Low/Moderate/High/Critical)
-- **Top Contributing Factors** with real SHAP values and clinical explanations
-- **Actionable Recommendations** that vary by risk level
-- **Global Risk Factor Analysis** across all conditions
+It also combines the factors across all five conditions, so the biggest overall drivers stand out.
 
----
+## How it works
 
-## 🛠️ Tech Stack
+```
+Next.js form  -->  FastAPI /api/predict  -->  five XGBoost models  -->  SHAP explanations
+```
 
-| Layer | Technology |
-|---|---|
-| **Frontend** | Next.js 14, TypeScript, Tailwind CSS, Recharts |
-| **Backend** | FastAPI, Python 3.11 |
-| **ML** | XGBoost, SHAP, scikit-learn, pandas |
-| **Data** | Synthetic (10,000 records) — no database needed |
+- **Data:** 10,000 synthetic patients with 45 features covering demographics, vitals, labs, history and delivery (`backend/ml/synthetic_data.py`).
+- **Models:** one XGBoost classifier per condition, weighted for how rare it is (`backend/ml/train_model.py`).
+- **Privacy:** there is no database, and the API does not store what you enter.
 
----
+**Stack:** Next.js 14, TypeScript, Tailwind CSS, Recharts, FastAPI, XGBoost, SHAP, scikit-learn
 
-## ⚠️ Disclaimer
+## Run it
 
-**Research Prototype** — This tool is trained on synthetic data and is NOT validated for clinical use. It is intended as a technology demonstration only. Do not use for actual clinical decision-making.
+You need Python 3.11 and Node.js 18+. The trained models are included.
 
----
+Backend, on port 8000:
 
-## 🏆 Built for Axxess Hackathon 2026
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-MaternalGuard © 2026
+Frontend, on port 3000, in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Sign-in is a demo: any email and password will do.
+
+To retrain the models and print their test scores, run `python ml/train_model.py` from `backend/`.
+
+## What it would need next
+
+Real, de-identified patient data and clinical validation come first. The synthetic data has little signal for the models to learn, so their scores have no predictive value today.
