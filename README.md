@@ -4,7 +4,9 @@ A clinical decision-support prototype for the weeks after birth. A clinician ent
 
 **Award winner, Axxess Hackathon 2026.**
 
-> **Research prototype. Not for clinical use.** The models are trained only on synthetic patients. The scores show how the workflow would work; they are not accurate predictions and must not guide care.
+More than 80% of pregnancy-related deaths in the U.S. are preventable, [according to the CDC](https://archive.cdc.gov/www_cdc_gov/maternal-mortality/php/data-research/index.html). MaternalGuard explores how explainable machine learning could help clinicians spot risk earlier.
+
+> **Research prototype. Not for clinical use.** The models are trained on synthetic patients and have not been clinically validated.
 
 ## What it does
 
@@ -58,4 +60,4 @@ To retrain the models and print their test scores, run `python ml/train_model.py
 
 ## What it would need next
 
-Real, de-identified patient data and clinical validation come first. The synthetic data has little signal for the models to learn, so their scores have no predictive value today.
+Training on real, de-identified patient data, followed by clinical validation.
